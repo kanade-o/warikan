@@ -1,0 +1,28 @@
+name: API documentation
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Install
+        run: pip install -e ".[docs]"
+      - name: Check the examples in the docstrings
+        run: pytest --doctest-modules src
+      - name: Build the documentation
+        run: pdoc -o site warikan
+      - name: Store the documentation
+        uses: actions/upload-artifact@v7
+        with:
+          name: api-documentation
+          path: site
