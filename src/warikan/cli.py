@@ -40,7 +40,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"error: missing column {error}", file=sys.stderr)
         return 1
     for transfer in transfers:
-        print(f"{transfer.sender} -> {transfer.receiver}: {transfer.amount:,} yen")
+        print(f"{transfer.debtor} -> {transfer.creditor}: {transfer.amount:,} yen")
     if not transfers:
         print("Nothing to settle")
     return 0

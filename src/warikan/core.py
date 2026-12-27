@@ -17,8 +17,8 @@ class Expense:
 class Transfer:
     """A payment that settles a debt."""
 
-    sender: str
-    receiver: str
+    debtor: str
+    creditor: str
     amount: int
 
 
