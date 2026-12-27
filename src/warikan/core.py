@@ -57,7 +57,7 @@ def settle(balance: Mapping[str, int]) -> list[Transfer]:
     """Return transfers that bring every balance to zero.
 
     >>> settle({"Aki": 500, "Ben": -500})
-    [Transfer(sender='Ben', receiver='Aki', amount=500)]
+    [Transfer(debtor='Ben', creditor='Aki', amount=500)]
     """
     if sum(balance.values()) != 0:
         raise ValueError("balances must add up to zero")
