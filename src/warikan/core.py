@@ -34,8 +34,8 @@ def split(amount: int, people: int) -> list[int]:
         raise ValueError("amount must be positive")
     if people <= 0:
         raise ValueError("at least one participant is required")
-    share, remainder = divmod(amount, people)
-    return [share + 1] * remainder + [share] * (people - remainder)
+    share = amount // people
+    return [share] * people
 
 
 def balances(expenses: Iterable[Expense]) -> dict[str, int]:
